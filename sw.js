@@ -1,6 +1,6 @@
 // Offline-Speicher der App (nur Programm-Dateien; PDF und Sheets liegen separat auf dem Gerät).
 // Immer zuerst aus dem Speicher starten (schnell, offline), im Hintergrund die neue Fassung holen: Neue Fassung wird beim Installieren frisch geladen; die App zeigt dann „Neue Version bereit“.
-const CACHE = "kompendium-app-v45";
+const CACHE = "kompendium-app-v46";
 const KEEP = "lk-keep";
 const FILES = ["./", "index.html", "pdf.min.js", "pdf.worker.min.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "lexend-600.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: "reload"})))).then(() => self.skipWaiting())); });
